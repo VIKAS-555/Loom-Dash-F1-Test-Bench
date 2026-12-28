@@ -1,0 +1,61 @@
+page "Project 212 · Bahrain Circuit" {
+  bg "#e4d9c6"
+  color "#f4f5f8"
+  font "Inter"
+  heading_font "Space Grotesk"
+
+  state started = 0
+  state cam_i = 0
+  state sound_on = 1
+  state reset_i = 0
+
+  style Pill {
+    pad(8, 16)
+    radius(999)
+    border("1px solid rgba(255, 255, 255, 0.24)")
+    backdrop(12)
+    cursor("pointer")
+  }
+
+  // ── Pure 100vh Full-Screen Game Viewport (Zero Website Chrome / Zero Footer) ──
+  layer w("100%") h("100vh") overflow(hidden) bg("#e4d9c6") {
+    widget "widgets/rr-game.js" pos(abs) inset(0) z(1) w("100%") h("100%")
+
+    // Subtle curved dark F1 helmet-visor vignette, faint specular brow streak & corner droplet specks in COCKPIT
+    if cam_i == 1 {
+      box pos(abs) inset(0) z(10) pointer(none) bg("radial-gradient(ellipse 84% 78% at 50% 48%, rgba(0,0,0,0) 64%, rgba(6,8,12,0.54) 86%, rgba(4,5,8,0.94) 100%)")
+      box pos(abs) top(0) left(0) right(0) h("18%") z(11) pointer(none) bg("linear-gradient(to bottom, rgba(255,255,255,0.11) 0%, rgba(255,255,255,0) 100%)")
+      box pos(abs) bottom("14%") left("10%") w("5") h("5") radius(999) z(11) pointer(none) bg("rgba(255,255,255,0.22)")
+      box pos(abs) bottom("18%") left("16%") w("3") h("3") radius(999) z(11) pointer(none) bg("rgba(255,255,255,0.18)")
+      box pos(abs) bottom("15%") right("14%") w("4") h("4") radius(999) z(11) pointer(none) bg("rgba(255,255,255,0.20)")
+      box pos(abs) bottom("21%") right("19%") w("3") h("3") radius(999) z(11) pointer(none) bg("rgba(255,255,255,0.16)")
+    }
+
+    // Minimal floating corner pills
+    row pos(abs) top(16) left(20) z(30) gap(8) align(center) {
+      if started == 0 {
+        button "PLAY" pad(9, 22) radius(999) bg("#d40d18") color("#ffffff") size(11) weight(700) tracking("0.14em") cursor("pointer") on_click { started = 1; navigate("#start") }
+      }
+      button "COCKPIT" use(Pill) bg("rgba(10,14,22,0.68)") color("#f8c800") size(11) weight(700) on_click { cam_i = 1; navigate("#cockpit-" + ((reset_i + 1) % 99)); reset_i = (reset_i + 1) % 99 }
+    }
+
+    row pos(abs) top(16) right(20) z(30) gap(8) align(center) {
+      button "CAM" use(Pill) bg("rgba(10,14,22,0.68)") color("#ffffff") size(11) weight(700) on_click { cam_i = (cam_i + 1) % 5; navigate("#cam-" + cam_i) }
+      button (sound_on == 1 ? "AUDIO" : "MUTE") use(Pill) bg(sound_on == 1 ? "rgba(212,13,24,0.88)" : "rgba(10,14,22,0.68)") color("#ffffff") size(11) weight(700) on_click { sound_on = 1 - sound_on; navigate("#audio-" + sound_on) }
+      button "RESET" use(Pill) bg("rgba(10,14,22,0.68)") color("#ffffff") size(11) weight(700) on_click { reset_i = (reset_i + 1) % 99; started = 1; navigate("#reset-" + reset_i) }
+    }
+
+    // Compact bottom keybind hint bar
+    box pos(abs) bottom(18) left(20) z(20) pad(8, 14) radius(999) bg("rgba(10,14,22,0.62)") border("1px solid rgba(255,255,255,0.16)") backdrop(10) pointer(none) {
+      mobile { left(12) right(12) bottom(12) pad(6, 10) }
+      row gap(14) align(center) wrap {
+        text "W/↑ GAS" size(10) weight(700) tracking("0.10em") color("#f8f9fc")
+        text "S/↓ BRAKE" size(10) weight(700) tracking("0.10em") color("#f8f9fc")
+        text "A/D STEER" size(10) weight(700) tracking("0.10em") color("#f8f9fc")
+        text "SPACE DRS/ERS" size(10) weight(700) tracking("0.10em") color("#f8c800")
+        text "C CAM" size(10) weight(700) tracking("0.10em") color("rgba(248,249,252,0.78)")
+        text "V COCKPIT" size(10) weight(700) tracking("0.10em") color("rgba(248,249,252,0.78)")
+      }
+    }
+  }
+}

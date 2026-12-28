@@ -1,0 +1,4 @@
+{
+  "buildCommand": "npx --yes @mayank3333/loom-next@latest build index.lm --out dist && cp -r public dist/public",
+  "outputDirectory": "dist"
+}
